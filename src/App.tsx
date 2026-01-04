@@ -1,26 +1,17 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import './App.scss';
+import L from 'leaflet';
+import { Map } from './components/Map/Map';
+import { Edit } from './components/Edit/Edit';
 
-function App() {
+const position = new L.LatLng(48.123241119049474, -1.8601046809681876);
+
+
+export function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Map position={position}>
+      <Edit />
+    </Map>
   );
 }
 
-export default App;
